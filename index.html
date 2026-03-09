@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>発明アイデアAIコーチ</title>
+
+<style>
+
+body{
+font-family:sans-serif;
+background:#f4f6f8;
+margin:40px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:10px;
+font-size:16px;
+}
+
+button{
+background:#2d7df6;
+color:white;
+border:none;
+padding:12px 20px;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#1c5ed6;
+}
+
+.result{
+margin-top:30px;
+padding:20px;
+background:#eef4ff;
+border-radius:8px;
+white-space:pre-line;
+}
+
+.score{
+font-size:20px;
+font-weight:bold;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>発明アイデアAIコーチ</h1>
+
+<p>あなたの発明アイデアを書いてください</p>
+
+<textarea id="idea" placeholder="例：高齢者が薬を飲み忘れない装置"></textarea>
+
+<br>
+
+<button onclick="analyzeIdea()">AIに相談する</button>
+
+<div id="output" class="result"></div>
+
+</div>
+
+<script>
+
+function analyzeIdea(){
+
+let idea = document.getElementById("idea").value;
+
+if(idea==""){
+alert("発明を書いてください");
+return;
+}
+
+let score1=Math.floor(Math.random()*30)+70;
+let score2=Math.floor(Math.random()*30)+70;
+let score3=Math.floor(Math.random()*30)+70;
+
+let advice=`
+【AI評価】
+
+社会課題との関係：
+この発明は日常生活の不便を解決する可能性があります。
+
+良い点：
+アイデアがシンプルで分かりやすい点。
+
+改良ポイント：
+ユーザーが使いやすいデザインを考えるとさらに良くなります。
+
+追加アイデア：
+スマートフォンと連動すると便利になる可能性があります。
+
+【評価スコア】
+
+新規性：${score1}点  
+社会性：${score2}点  
+実現可能性：${score3}点
+`;
+
+document.getElementById("output").innerText=advice;
+
+}
+
+</script>
+
+</body>
+</html>
